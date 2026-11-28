@@ -531,9 +531,9 @@
   <!-- Full-Screen Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Local Song Audio (Place song.mp3 alongside index.html) -->
-  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
-  <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">
+  <!-- Local Song Audio (Autoplay on load + first-touch fallback for mobile browsers) -->
+  <audio id="bg-music" src="song.mp3" autoplay loop preload="auto"></audio>
+  <button type="button" id="music-toggle" class="music-toggle visible" aria-label="Toggle music">
     🔊 Music On
   </button>
 
@@ -668,17 +668,15 @@
       const stage2 = document.getElementById("stage-2");
 
       /* =========================================================
-         AUDIO ENGINE (Direct song.mp3 Only — No Synthesized Fallback)
+         AUDIO ENGINE (Immediate Autoplay + First-Touch Unlock)
          ========================================================= */
       const bgMusic = document.getElementById("bg-music");
       const musicToggle = document.getElementById("music-toggle");
       let isPlaying = false;
-      let musicInitiated = false;
+      let userMuted = false;
 
-      function startMusic() {
-        if (musicInitiated && isPlaying) return;
-        musicInitiated = true;
-        musicToggle.classList.add("visible");
+      function unlockAndPlayMusic() {
+        if (userMuted || isPlaying) return;
         bgMusic.volume = 0.7;
 
         const playPromise = bgMusic.play();
@@ -687,6 +685,7 @@
             .then(function () {
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
+              removeUnlockListeners();
             })
             .catch(function () {
               isPlaying = false;
@@ -695,17 +694,40 @@
         }
       }
 
-      musicToggle.addEventListener("click", function () {
+      function onFirstUserGesture() {
+        unlockAndPlayMusic();
+      }
+
+      function removeUnlockListeners() {
+        document.removeEventListener("touchstart", onFirstUserGesture, true);
+        document.removeEventListener("pointerdown", onFirstUserGesture, true);
+        document.removeEventListener("click", onFirstUserGesture, true);
+      }
+
+      // Attach one-time capture-phase listeners in case mobile autoplay policy requires a tap
+      document.addEventListener("touchstart", onFirstUserGesture, { capture: true, passive: true });
+      document.addEventListener("pointerdown", onFirstUserGesture, { capture: true, passive: true });
+      document.addEventListener("click", onFirstUserGesture, { capture: true });
+
+      // Attempt immediate playback as soon as the page opens
+      unlockAndPlayMusic();
+      window.addEventListener("load", unlockAndPlayMusic);
+
+      musicToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
         if (isPlaying) {
           bgMusic.pause();
           isPlaying = false;
+          userMuted = true;
           musicToggle.textContent = "🔇 Music Off";
         } else {
+          userMuted = false;
           bgMusic.volume = 0.7;
           bgMusic.play()
             .then(function () {
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
+              removeUnlockListeners();
             })
             .catch(function () {
               isPlaying = false;
@@ -735,10 +757,8 @@
         // Card 3 (index 2) is the scratch-off ticket; do not dismiss it on tap
         if (currentCardIdx >= cards.length - 1) return;
 
-        // Start song.mp3 on first interaction with Card 1
-        if (currentCardIdx === 0) {
-          startMusic();
-        }
+        // Ensure song.mp3 starts if not already playing
+        unlockAndPlayMusic();
 
         const activeCard = cards[currentCardIdx];
         if (!activeCard) return;
