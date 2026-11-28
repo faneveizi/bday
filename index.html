@@ -607,7 +607,7 @@
           card.classList.add("revealed");
           const clueText = card.getAttribute("data-clue");
           card.querySelector(".clue-text").textContent = "✨ " + clueText;
-          card.querySelector(".clue-label span:last-child").textContent = "Unlocked";
+          card.querySelector(".clue-label span:last-child").textContent = "";
           revealedCount += 1;
           launchConfetti(30);
 
