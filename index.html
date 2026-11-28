@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Happy 25th Birthday, Vilma ✨</title>
   <style>
+    /* Luxury Deep Plum & Gold Design Tokens */
     :root {
       --bg-deep: #120914;
       --bg-plum: #241128;
@@ -13,7 +14,7 @@
       --rose: #e87a90;
       --cream: #fdf6ec;
       --muted: #cbb8c4;
-      --card-bg: rgba(34, 17, 38, 0.88);
+      --card-bg: rgba(34, 17, 38, 0.92);
       --border-gold: rgba(245, 208, 138, 0.35);
     }
 
@@ -21,6 +22,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
@@ -31,11 +33,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
       overflow-x: hidden;
       position: relative;
     }
 
+    /* Full-Screen Confetti Overlay */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -45,23 +48,25 @@
       z-index: 999;
     }
 
+    /* Floating Top-Right Music Pill */
     .music-toggle {
       position: fixed;
-      top: 16px;
-      right: 16px;
+      top: 14px;
+      right: 14px;
       z-index: 900;
-      background: rgba(34, 17, 38, 0.9);
+      background: rgba(34, 17, 38, 0.94);
       border: 1px solid var(--border-gold);
       color: var(--gold);
       padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       display: none;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(8px);
+      cursor: pointer;
     }
 
     .music-toggle.visible {
@@ -70,7 +75,7 @@
 
     .container {
       width: 100%;
-      max-width: 520px;
+      max-width: 480px;
       position: relative;
       z-index: 10;
     }
@@ -80,13 +85,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 36px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(12px);
-      animation: fadeUp 0.5s ease forwards;
+      animation: fadeUp 0.45s ease forwards;
     }
 
     .stage.active {
@@ -94,14 +93,8 @@
     }
 
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .badge {
@@ -111,11 +104,11 @@
       border: 1px solid var(--border-gold);
       background: rgba(245, 208, 138, 0.1);
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     h1, h2 {
@@ -125,12 +118,12 @@
     }
 
     h1 {
-      font-size: 2rem;
-      margin-bottom: 12px;
+      font-size: 1.85rem;
+      margin-bottom: 10px;
     }
 
     h2 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       margin-bottom: 10px;
     }
 
@@ -140,125 +133,241 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 1rem;
-      line-height: 1.55;
-      margin-bottom: 28px;
-      max-width: 400px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: center;
-      align-items: center;
-      min-height: 64px;
-      width: 100%;
-    }
-
-    button {
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      border: none;
-      border-radius: 999px;
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-yes {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1c0d1f;
-      padding: 14px 28px;
-      font-size: 1.05rem;
-      box-shadow: 0 8px 24px rgba(245, 208, 138, 0.35);
-      z-index: 20;
-    }
-
-    .btn-yes:hover {
-      box-shadow: 0 12px 30px rgba(245, 208, 138, 0.5);
-    }
-
-    .btn-no {
-      background: #2d1633;
-      color: var(--cream);
-      border: 1px solid rgba(245, 208, 138, 0.45);
-      padding: 12px 22px;
       font-size: 0.95rem;
-      z-index: 50;
-      position: relative;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+      line-height: 1.55;
+      margin-bottom: 22px;
     }
 
-    .dodge-hint {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: var(--rose);
-      min-height: 20px;
-      font-style: italic;
-    }
-
-    .clues-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      width: 100%;
-      margin-bottom: 24px;
-    }
-
-    .clue-card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(245, 208, 138, 0.25);
-      border-radius: 16px;
-      padding: 16px 18px;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      position: relative;
-    }
-
-    .clue-card:hover {
-      border-color: var(--gold);
-      background: rgba(245, 208, 138, 0.08);
-    }
-
-    .clue-card.revealed {
-      background: rgba(245, 208, 138, 0.12);
-      border-color: var(--gold);
-    }
-
-    .clue-label {
-      font-size: 0.75rem;
+    /* =========================================================
+       STAGE 1: 3-CARD INTERACTIVE KEEPSAKE STACK
+       ========================================================= */
+    .stack-header {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
       color: var(--gold);
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 18px;
+    }
+
+    .card-stack-area {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      height: 430px;
+      margin: 0 auto 28px;
+      touch-action: pan-y;
+    }
+
+    .keepsake-card {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, #2d1433 0%, #190a1d 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 20px 18px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.3s ease;
+    }
+
+    /* Layered Stack Tilts */
+    .keepsake-card[data-pos="0"] {
+      z-index: 30;
+      transform: translateY(0px) rotate(-1.5deg) scale(1);
+      border-color: var(--gold);
+    }
+
+    .keepsake-card[data-pos="1"] {
+      z-index: 20;
+      transform: translateY(12px) rotate(2.5deg) scale(0.96);
+      opacity: 0.92;
+    }
+
+    .keepsake-card[data-pos="2"] {
+      z-index: 10;
+      transform: translateY(24px) rotate(-2.5deg) scale(0.92);
+      opacity: 0.82;
+    }
+
+    /* Flick/Slide-Out Animations */
+    .keepsake-card.dismiss-left {
+      transform: translateX(-135%) translateY(-20px) rotate(-18deg) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .keepsake-card.dismiss-right {
+      transform: translateX(135%) translateY(-20px) rotate(18deg) !important;
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    .card-inner-frame {
+      width: 100%;
+      height: 100%;
+      border: 1px dashed rgba(245, 208, 138, 0.28);
+      border-radius: 16px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: space-between;
     }
 
-    .clue-text {
-      font-size: 1rem;
+    .card-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .card-icon {
+      font-size: 2.1rem;
+      margin: 4px 0 6px;
+    }
+
+    .card-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
       color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .card-copy {
+      font-size: 0.93rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .card-action-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(245, 208, 138, 0.12);
+      border: 1px solid rgba(245, 208, 138, 0.35);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .stack-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .stack-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(245, 208, 138, 0.25);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .stack-dot.active {
+      background: var(--gold);
+      transform: scale(1.3);
+    }
+
+    /* =========================================================
+       STAGE 2 SHARED CARD SHELL
+       ========================================================= */
+    .card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 30px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    /* =========================================================
+       CARD 3: EMBEDDED SCRATCH-OFF GOLDEN TICKET
+       ========================================================= */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      margin: 10px 0;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(150deg, #240f29 0%, #140717 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .scratch-secret small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .scratch-secret strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .scratch-secret span {
+      font-size: 0.85rem;
+      color: var(--rose);
       font-weight: 600;
     }
 
-    .btn-unlock {
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      padding: 15px 24px;
-      font-size: 1rem;
-      background: rgba(255, 255, 255, 0.1);
-      color: rgba(255, 255, 255, 0.4);
-      cursor: not-allowed;
+      height: 100%;
+      cursor: grab;
+      transition: opacity 0.45s ease;
     }
 
-    .btn-unlock.ready {
-      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
-      color: #1c0d1f;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(245, 208, 138, 0.35);
+    .scratch-status {
+      font-size: 0.8rem;
+      color: var(--gold);
+      font-weight: 600;
+      min-height: 18px;
     }
 
+    /* =========================================================
+       STAGE 2: OFFICIAL VIP BIRTHDAY PASS
+       ========================================================= */
     .ticket {
       width: 100%;
       background: linear-gradient(160deg, #2b1330 0%, #190b1d 100%);
@@ -267,7 +376,7 @@
       padding: 22px 18px;
       text-align: left;
       position: relative;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .ticket-header {
@@ -365,127 +474,191 @@
       margin-top: 14px;
     }
 
-    .signature {
+    .signature-btn {
+      display: inline-block;
       margin-top: 10px;
+      background: none;
+      border: none;
+      padding: 4px 0;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
+      font-size: 0.95rem;
       color: var(--gold);
       font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: opacity 0.2s ease;
     }
 
-    .btn-replay {
+    .signature-btn:hover {
+      opacity: 0.85;
+    }
+
+    .secret-ps {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(245, 208, 138, 0.3);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--rose);
+      font-style: italic;
+      animation: fadeUp 0.35s ease forwards;
+    }
+
+    .secret-ps.revealed {
+      display: block;
+    }
+
+    .btn-outline {
       background: transparent;
       border: 1px solid var(--border-gold);
       color: var(--gold);
-      padding: 10px 22px;
+      padding: 12px 24px;
       font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease;
     }
 
-    .btn-replay:hover {
+    .btn-outline:hover {
       background: rgba(245, 208, 138, 0.12);
     }
   </style>
 </head>
 <body>
+  <!-- Full-Screen Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
+  <!-- Local Song Audio (Place song.mp3 alongside index.html) -->
   <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
   <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">
     🔊 Music On
   </button>
 
   <main class="container">
-    <!-- STAGE 1 -->
+    <!-- =========================================================
+         STAGE 1: 3-CARD PERSONALIZED KEEPSAKE STACK
+         ========================================================= -->
     <section id="stage-1" class="stage active">
-      <div class="badge">Chapter 25 • December 3</div>
-      <h1>Happy 25th Birthday, <span class="highlight">Vilma</span> ✨</h1>
-      <p class="subtitle">
-        I planned a private little celebration just for the two of us. Ready to unlock your birthday surprise?
-      </p>
-      <div class="btn-group">
-        <button type="button" id="yes-btn" class="btn-yes">Yes, show me! 🥂</button>
-        <button type="button" id="no-btn" class="btn-no">No, I'm busy</button>
+      <div class="stack-header">For Imush • Chapter 25 ✨</div>
+
+      <div class="card-stack-area" id="card-stack">
+        <!-- Card 1: Lunchtime Coffee at Bar Neighbours, Elbasan -->
+        <article class="keepsake-card" data-index="0" data-pos="0">
+          <div class="card-inner-frame">
+            <span class="card-kicker">Where It Started</span>
+            <div>
+              <div class="card-icon">☕</div>
+              <h2 class="card-title">Bar Neighbours, <span class="highlight">Elbasan</span></h2>
+              <p class="card-copy">
+                Who knew a simple lunchtime coffee at Bar Neighbours in Elbasan would turn into my favorite story? Celebrating 25 years of you today, Imush.
+              </p>
+            </div>
+            <span class="card-action-hint">Next Memory →</span>
+          </div>
+        </article>
+
+        <!-- Card 2: December 3 -> December 5 -->
+        <article class="keepsake-card" data-index="1" data-pos="1">
+          <div class="card-inner-frame">
+            <span class="card-kicker">Chapter 25 • For My Imush</span>
+            <div>
+              <div class="card-icon">🥂</div>
+              <h2 class="card-title">Two Days of <span class="highlight">Celebrating</span></h2>
+              <p class="card-copy">
+                First, a sweet birthday gift at home on December 3rd... and then the real celebration waiting for just the two of us on Saturday, December 5th.
+              </p>
+            </div>
+            <span class="card-action-hint">Tap for your Golden Ticket →</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Embedded Metallic Gold Scratch-Off Ticket -->
+        <article class="keepsake-card" data-index="2" data-pos="2">
+          <div class="card-inner-frame">
+            <span class="card-kicker">Your Golden Ticket 🎟️</span>
+
+            <div class="scratch-wrapper" id="scratch-wrapper">
+              <div class="scratch-secret">
+                <small>Saturday • December 5, 2026</small>
+                <strong>Private Jacuzzi Night (Tirana)</strong>
+                <span>Dress Code: Bring that hot body 😉</span>
+              </div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+
+            <p class="scratch-status" id="scratch-status">Rub the gold foil with your thumb ✨</p>
+          </div>
+        </article>
       </div>
-      <p id="dodge-hint" class="dodge-hint"></p>
+
+      <div class="stack-dots" id="stack-dots">
+        <span class="stack-dot active"></span>
+        <span class="stack-dot"></span>
+        <span class="stack-dot"></span>
+      </div>
     </section>
 
-    <!-- STAGE 2 -->
+    <!-- =========================================================
+         STAGE 2: OFFICIAL VIP BIRTHDAY PASS
+         ========================================================= -->
     <section id="stage-2" class="stage">
-      <div class="badge">Tap All 3 Clues</div>
-      <h2>Three Little Hints...</h2>
-      <p class="subtitle">Tap each card below to reveal what awaits you.</p>
+      <div class="card">
+        <div class="badge">Official Invitation</div>
+        <h2>Your VIP Birthday Pass 🎟️</h2>
 
-      <div class="clues-grid">
-        <div class="clue-card" data-clue="Private Jacuzzi Night — December 5th">
-          <div class="clue-label"><span>Clue 01 • The Vibe</span><span>Tap to reveal</span></div>
-          <div class="clue-text">🔒 Locked hint</div>
-        </div>
-
-        <div class="clue-card" data-clue="Bring that hot body 😉">
-          <div class="clue-label"><span>Clue 02 • What to Bring</span><span>Tap to reveal</span></div>
-          <div class="clue-text">🔒 Locked hint</div>
-        </div>
-
-        <div class="clue-card" data-clue="Just us, warm water, and zero rush">
-          <div class="clue-label"><span>Clue 03 • The Evening</span><span>Tap to reveal</span></div>
-          <div class="clue-text">🔒 Locked hint</div>
-        </div>
-      </div>
-
-      <button type="button" id="unlock-btn" class="btn-unlock" disabled>
-        Reveal all 3 clues to unlock
-      </button>
-    </section>
-
-    <!-- STAGE 3 -->
-    <section id="stage-3" class="stage">
-      <div class="badge">Official Invitation</div>
-      <h2>Your VIP Birthday Pass 🎟️</h2>
-
-      <div class="ticket">
-        <div class="ticket-header">
-          <div class="ticket-title">VILMA'S 25TH CELEBRATION</div>
-          <div class="ticket-tag">VIP FOR TWO</div>
-        </div>
-
-        <div class="ticket-row">
-          <span>Guest of Honor</span>
-          <strong>Vilma Ballhysa</strong>
-        </div>
-
-        <div class="ticket-row">
-          <span>Date</span>
-          <strong>Saturday, December 5, 2026</strong>
-        </div>
-
-        <div class="ticket-row">
-          <span>Experience</span>
-          <strong>Private Jacuzzi Night — December 5th (Tirana)</strong>
-        </div>
-
-        <div class="ticket-row">
-          <span>Dress Code</span>
-          <strong>Bring that hot body 😉</strong>
-        </div>
-
-        <div class="menu-box">
-          <div class="menu-item">
-            <small>Drink</small>
-            <strong>Champagne 🥂</strong>
+        <div class="ticket">
+          <div class="ticket-header">
+            <div class="ticket-title">VILMA'S 25TH CELEBRATION</div>
+            <div class="ticket-tag">VIP FOR TWO</div>
           </div>
-          <div class="menu-item">
-            <small>Food</small>
-            <strong>Snacks & Chocolate 🍫</strong>
+
+          <div class="ticket-row">
+            <span>Guest of Honor</span>
+            <strong>Vilma Ballhysa (Imush ❤️)</strong>
+          </div>
+
+          <div class="ticket-row">
+            <span>Date</span>
+            <strong>Saturday, December 5, 2026</strong>
+          </div>
+
+          <div class="ticket-row">
+            <span>Experience</span>
+            <strong>Private Jacuzzi Night — December 5th (Tirana)</strong>
+          </div>
+
+          <div class="ticket-row">
+            <span>Dress Code</span>
+            <strong>Bring that hot body 😉</strong>
+          </div>
+
+          <div class="menu-box">
+            <div class="menu-item">
+              <small>Drink</small>
+              <strong>Champagne 🥂</strong>
+            </div>
+            <div class="menu-item">
+              <small>Food</small>
+              <strong>Snacks &amp; Chocolate 🍫</strong>
+            </div>
+          </div>
+
+          <div class="love-note">
+            Happy 25th birthday, Imush! From Bar Neighbours in Elbasan to warm water, champagne, and zero rush in Tirana—here is to celebrating you and making unforgettable memories.
+            <div>
+              <button type="button" id="signature-btn" class="signature-btn">With all my love, Fane ❤️ (tap me)</button>
+            </div>
+            <div id="secret-ps" class="secret-ps">
+              P.S. Can't wait to see you on Saturday. Get ready to relax and let me spoil you. ✨
+            </div>
           </div>
         </div>
 
-        <div class="love-note">
-          Happy 25th birthday, Imush! Here is to celebrating you, relaxing in warm water together, and making unforgettable memories.
-          <div class="signature">With all my love, Fane ❤️</div>
-        </div>
+        <button type="button" id="replay-btn" class="btn-outline">Replay Confetti ✨</button>
       </div>
-
-      <button type="button" id="replay-btn" class="btn-replay">Replay Confetti ✨</button>
     </section>
   </main>
 
@@ -493,24 +666,20 @@
     (function () {
       const stage1 = document.getElementById("stage-1");
       const stage2 = document.getElementById("stage-2");
-      const stage3 = document.getElementById("stage-3");
 
-      const yesBtn = document.getElementById("yes-btn");
-      const noBtn = document.getElementById("no-btn");
-      const dodgeHint = document.getElementById("dodge-hint");
-
-      const clueCards = document.querySelectorAll(".clue-card");
-      const unlockBtn = document.getElementById("unlock-btn");
-      const replayBtn = document.getElementById("replay-btn");
-
+      /* =========================================================
+         AUDIO ENGINE (Direct song.mp3 Only — No Synthesized Fallback)
+         ========================================================= */
       const bgMusic = document.getElementById("bg-music");
       const musicToggle = document.getElementById("music-toggle");
       let isPlaying = false;
+      let musicInitiated = false;
 
       function startMusic() {
+        if (musicInitiated && isPlaying) return;
+        musicInitiated = true;
         musicToggle.classList.add("visible");
         bgMusic.volume = 0.7;
-        bgMusic.load();
 
         const playPromise = bgMusic.play();
         if (playPromise !== undefined) {
@@ -519,8 +688,7 @@
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
             })
-            .catch(function (err) {
-              console.warn("Audio play blocked or file missing:", err);
+            .catch(function () {
               isPlaying = false;
               musicToggle.textContent = "🔇 Tap for Music";
             });
@@ -539,98 +707,240 @@
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
             })
-            .catch(function (err) {
-              console.warn("Audio error:", err);
-              musicToggle.textContent = "⚠️ Check song.mp3";
+            .catch(function () {
+              isPlaying = false;
+              musicToggle.textContent = "🔇 Tap for Music";
             });
         }
       });
 
-      const dodgeMessages = [
-        "Nice try, that button doesn't work 😉",
-        "Are you sure? Champagne is waiting...",
-        "Wrong button, birthday girl!",
-        "You can't say no to December 5th 🥂",
-        "Just click Yes already ❤️"
-      ];
+      /* =========================================================
+         STAGE 1: 3-CARD KEEPSAKE STACK (CARDS 1 & 2 FLICK TO CARD 3)
+         ========================================================= */
+      const cards = Array.from(document.querySelectorAll(".keepsake-card"));
+      const dots = Array.from(document.querySelectorAll(".stack-dot"));
+      let currentCardIdx = 0;
 
-      let dodgeCount = 0;
-      let yesScale = 1;
-      let revealedCount = 0;
-      let lastOffsetX = 0;
-      let lastOffsetY = 0;
-
-      function moveNoButton() {
-        dodgeCount += 1;
-        yesScale = Math.min(yesScale + 0.12, 1.7);
-        yesBtn.style.transform = "scale(" + yesScale + ")";
-
-        const msg = dodgeMessages[(dodgeCount - 1) % dodgeMessages.length];
-        dodgeHint.textContent = msg;
-
-        let offsetX = 0;
-        let offsetY = 0;
-        do {
-          offsetX = Math.round((Math.random() - 0.5) * 170);
-          offsetY = Math.round(Math.random() * 75 - 15);
-        } while (
-          Math.hypot(offsetX - lastOffsetX, offsetY - lastOffsetY) < 55
-        );
-
-        lastOffsetX = offsetX;
-        lastOffsetY = offsetY;
-
-        noBtn.style.transform = "translate(" + offsetX + "px, " + offsetY + "px)";
+      function updateDots(activeIdx) {
+        dots.forEach(function (dot, i) {
+          if (i === activeIdx) {
+            dot.classList.add("active");
+          } else {
+            dot.classList.remove("active");
+          }
+        });
       }
 
-      noBtn.addEventListener("mouseenter", moveNoButton);
-      noBtn.addEventListener("touchstart", function (e) {
-        e.preventDefault();
-        moveNoButton();
-      });
-      noBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        moveNoButton();
-      });
+      function advanceStack(direction) {
+        // Card 3 (index 2) is the scratch-off ticket; do not dismiss it on tap
+        if (currentCardIdx >= cards.length - 1) return;
 
-      yesBtn.addEventListener("click", function () {
-        startMusic();
-        noBtn.style.display = "none";
-        stage1.classList.remove("active");
-        stage2.classList.add("active");
-        launchConfetti(140);
-      });
+        // Start song.mp3 on first interaction with Card 1
+        if (currentCardIdx === 0) {
+          startMusic();
+        }
 
-      clueCards.forEach(function (card) {
-        card.addEventListener("click", function () {
-          if (card.classList.contains("revealed")) return;
-          card.classList.add("revealed");
-          const clueText = card.getAttribute("data-clue");
-          card.querySelector(".clue-text").textContent = "✨ " + clueText;
-          card.querySelector(".clue-label span:last-child").textContent = "";
-          revealedCount += 1;
-          launchConfetti(30);
+        const activeCard = cards[currentCardIdx];
+        if (!activeCard) return;
 
-          if (revealedCount === clueCards.length) {
-            unlockBtn.disabled = false;
-            unlockBtn.classList.add("ready");
-            unlockBtn.textContent = "Unlock Your Birthday Pass 🎟️";
+        // Flick current card away
+        activeCard.classList.add(direction === "right" ? "dismiss-right" : "dismiss-left");
+        currentCardIdx += 1;
+        updateDots(currentCardIdx);
+
+        // Promote remaining cards forward in the stack
+        for (let i = currentCardIdx; i < cards.length; i++) {
+          cards[i].setAttribute("data-pos", String(i - currentCardIdx));
+        }
+
+        // Initialize the metallic gold scratch-off canvas when Card 3 reaches front
+        if (currentCardIdx === 2) {
+          setTimeout(initScratchCard, 120);
+        }
+      }
+
+      // Support both taps and horizontal finger swipes on Cards 1 & 2
+      cards.forEach(function (card, idx) {
+        if (idx === 2) return; // Card 3 handles scratch touch events directly
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        card.addEventListener("touchstart", function (e) {
+          if (idx !== currentCardIdx) return;
+          if (e.touches.length > 0) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
           }
+        }, { passive: true });
+
+        card.addEventListener("touchend", function (e) {
+          if (idx !== currentCardIdx) return;
+          if (e.changedTouches.length > 0) {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+
+            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+              e.preventDefault();
+              advanceStack(dx > 0 ? "right" : "left");
+            } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+              e.preventDefault();
+              advanceStack("left");
+            }
+          }
+        });
+
+        card.addEventListener("click", function () {
+          if (idx !== currentCardIdx) return;
+          advanceStack("left");
         });
       });
 
-      unlockBtn.addEventListener("click", function () {
-        if (unlockBtn.disabled) return;
-        stage2.classList.remove("active");
-        stage3.classList.add("active");
-        launchConfetti(160);
+      /* =========================================================
+         CARD 3: METALLIC GOLD SCRATCH-OFF TICKET
+         ========================================================= */
+      const scratchWrapper = document.getElementById("scratch-wrapper");
+      const scratchCanvas = document.getElementById("scratch-canvas");
+      const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+      const scratchStatus = document.getElementById("scratch-status");
+
+      let isScratching = false;
+      let scratchCompleted = false;
+
+      function initScratchCard() {
+        const w = scratchWrapper.clientWidth || 300;
+        const h = scratchWrapper.clientHeight || 195;
+        scratchCanvas.width = w;
+        scratchCanvas.height = h;
+
+        const foilGrad = sCtx.createLinearGradient(0, 0, w, h);
+        foilGrad.addColorStop(0, "#d9a246");
+        foilGrad.addColorStop(0.35, "#ffe4a3");
+        foilGrad.addColorStop(0.65, "#c88d32");
+        foilGrad.addColorStop(1, "#f5d08a");
+
+        sCtx.globalCompositeOperation = "source-over";
+        sCtx.fillStyle = foilGrad;
+        sCtx.fillRect(0, 0, w, h);
+
+        // Diagonal metallic shimmer lines
+        sCtx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        sCtx.lineWidth = 2;
+        for (let i = -h; i < w + h; i += 24) {
+          sCtx.beginPath();
+          sCtx.moveTo(i, 0);
+          sCtx.lineTo(i + h, h);
+          sCtx.stroke();
+        }
+
+        // Foil overlay text
+        sCtx.fillStyle = "#2b1330";
+        sCtx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
+        sCtx.textAlign = "center";
+        sCtx.textBaseline = "middle";
+        sCtx.fillText("✨ SCRATCH HERE TO REVEAL ✨", w / 2, h / 2 - 11);
+
+        sCtx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
+        sCtx.fillText("Rub with your thumb", w / 2, h / 2 + 13);
+      }
+
+      function scratchAt(clientX, clientY) {
+        if (scratchCompleted || currentCardIdx !== 2) return;
+        const rect = scratchCanvas.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+
+        sCtx.globalCompositeOperation = "destination-out";
+        sCtx.beginPath();
+        sCtx.arc(x, y, 26, 0, Math.PI * 2);
+        sCtx.fill();
+
+        checkScratchProgress();
+      }
+
+      function checkScratchProgress() {
+        const w = scratchCanvas.width;
+        const h = scratchCanvas.height;
+        const pixels = sCtx.getImageData(0, 0, w, h).data;
+        let cleared = 0;
+        const step = 16;
+
+        for (let i = 3; i < pixels.length; i += 4 * step) {
+          if (pixels[i] === 0) cleared += 1;
+        }
+
+        const totalSampled = pixels.length / (4 * step);
+        const percent = (cleared / totalSampled) * 100;
+
+        if (percent > 50 && !scratchCompleted) {
+          scratchCompleted = true;
+          scratchCanvas.style.opacity = "0";
+          scratchStatus.textContent = "✨ Unlocked! Opening your VIP Pass...";
+          launchConfetti(160);
+
+          setTimeout(function () {
+            stage1.classList.remove("active");
+            stage2.classList.add("active");
+          }, 1250);
+        }
+      }
+
+      scratchCanvas.addEventListener("mousedown", function (e) {
+        isScratching = true;
+        scratchAt(e.clientX, e.clientY);
       });
 
+      window.addEventListener("mousemove", function (e) {
+        if (!isScratching) return;
+        scratchAt(e.clientX, e.clientY);
+      });
+
+      window.addEventListener("mouseup", function () {
+        isScratching = false;
+      });
+
+      scratchCanvas.addEventListener("touchstart", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        isScratching = true;
+        if (e.touches.length > 0) {
+          scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      scratchCanvas.addEventListener("touchmove", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!isScratching || e.touches.length === 0) return;
+        scratchAt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: false });
+
+      scratchCanvas.addEventListener("touchend", function (e) {
+        e.stopPropagation();
+        isScratching = false;
+      });
+
+      /* =========================================================
+         STAGE 2: SIGNATURE EASTER EGG & CONFETTI REPLAY
+         ========================================================= */
+      const signatureBtn = document.getElementById("signature-btn");
+      const secretPs = document.getElementById("secret-ps");
+
+      signatureBtn.addEventListener("click", function () {
+        secretPs.classList.toggle("revealed");
+        if (secretPs.classList.contains("revealed")) {
+          launchConfetti(55);
+        }
+      });
+
+      const replayBtn = document.getElementById("replay-btn");
       replayBtn.addEventListener("click", function () {
         launchConfetti(160);
       });
 
-      /* Confetti Engine */
+      /* =========================================================
+         CONFETTI PARTICLE ENGINE
+         ========================================================= */
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       let particles = [];
