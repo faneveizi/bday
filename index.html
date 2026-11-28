@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 25th Birthday, Vilma ✨</title>
+  <style>
+    /* ==========================================================================
+       1. BASE RESET & PALETTE TOKENS
+       Zero external fonts or CDN scripts for immediate, reliable rendering.
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100%;
+      background-color: #110912;
+      color: #FAF5F0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(120, 38, 88, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 82% 85%, rgba(232, 197, 134, 0.16) 0%, transparent 52%),
+        linear-gradient(155deg, #110912 0%, #1F1124 55%, #110912 100%);
+    }
+
+    /* ==========================================================================
+       2. NON-BLOCKING CONFETTI CANVAS
+       pointer-events: none guarantees it never intercepts clicks or taps.
+       ========================================================================== */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ==========================================================================
+       3. MAIN CONTAINER & STAGE TRANSITIONS
+       Elevated z-index so all interactive controls remain cleanly clickable.
+       ========================================================================== */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage.is-active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glass-panel {
+      width: 100%;
+      background: rgba(36, 20, 40, 0.88);
+      border: 1px solid rgba(232, 197, 134, 0.25);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(232, 197, 134, 0.15);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    @media (min-width: 640px) {
+      .glass-panel {
+        padding: 46px 40px;
+      }
+    }
+
+    /* ==========================================================================
+       4. STAGE 1: PLAYFUL GREETING & DODGING BUTTON
+       ========================================================================== */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(232, 197, 134, 0.12);
+      border: 1px solid rgba(232, 197, 134, 0.38);
+      color: #E8C586;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-heading {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: clamp(2rem, 5.5vw, 3.15rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #FAF5F0;
+      margin: 0 0 16px 0;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5DFB0 0%, #E8C586 55%, #F2B8C6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.6vw, 1.125rem);
+      line-height: 1.65;
+      color: rgba(250, 245, 240, 0.86);
+      max-width: 490px;
+      margin: 0 auto 14px auto;
+    }
+
+    .dodge-hint {
+      min-height: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #F2B8C6;
+      margin: 0 0 26px 0;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      min-height: 60px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .btn-gold {
+      appearance: none;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 32px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #110912;
+      background: linear-gradient(135deg, #F5DFB0 0%, #E8C586 60%, #D4AA63 100%);
+      box-shadow: 0 10px 28px rgba(232, 197, 134, 0.34);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease, opacity 0.25s ease;
+      position: relative;
+      z-index: 25;
+      touch-action: manipulation;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 34px rgba(232, 197, 134, 0.48);
+    }
+
+    .btn-gold:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
+      filter: grayscale(0.35);
+    }
+
+    .btn-dodge {
+      appearance: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(250, 245, 240, 0.9);
+      background: rgba(48, 26, 54, 0.95);
+      border: 1px solid rgba(232, 197, 134, 0.32);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+      cursor: pointer;
+      transition: left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      z-index: 50;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-dodge:hover {
+      background: rgba(66, 36, 74, 0.98);
+      border-color: rgba(242, 184, 198, 0.55);
+    }
+
+    /* ==========================================================================
+       5. STAGE 2: INTERACTIVE CLUE CARDS (3 TAP-TO-REVEAL CARDS)
+       ========================================================================== */
+    .stage-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      color: #FAF5F0;
+      margin: 0 0 10px 0;
+    }
+
+    .stage-subtitle {
+      font-size: 0.96rem;
+      color: rgba(250, 245, 240, 0.82);
+      margin: 0 0 26px 0;
+    }
+
+    .clues-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    @media (min-width: 640px) {
+      .clues-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .clue-card {
+      position: relative;
+      min-height: 230px;
+      border-radius: 22px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 0.25s ease;
+    }
+
+    .clue-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .clue-card:focus-visible {
+      outline: 2px solid #E8C586;
+      outline-offset: 3px;
+    }
+
+    .clue-side {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: opacity 0.38s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Front Face */
+    .clue-front {
+      background: linear-gradient(180deg, rgba(44, 24, 50, 0.94) 0%, rgba(26, 14, 30, 0.98) 100%);
+      border: 1px solid rgba(232, 197, 134, 0.28);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Revealed Back Face */
+    .clue-back {
+      background: linear-gradient(155deg, rgba(56, 30, 62, 0.98) 0%, rgba(28, 15, 32, 0.99) 100%);
+      border: 1.5px solid #E8C586;
+      box-shadow:
+        0 14px 36px rgba(232, 197, 134, 0.22),
+        inset 0 0 18px rgba(232, 197, 134, 0.12);
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .clue-card.is-revealed .clue-front {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .clue-card.is-revealed .clue-back {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+
+    .clue-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E8C586;
+      margin-bottom: 12px;
+    }
+
+    .clue-mystery-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(232, 197, 134, 0.12);
+      border: 1px solid rgba(232, 197, 134, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .clue-tap-prompt {
+      font-size: 13px;
+      font-weight: 500;
+      color: #F2B8C6;
+    }
+
+    .clue-revealed-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #E8C586;
+      margin: 0 0 10px 0;
+      line-height: 1.3;
+    }
+
+    .clue-revealed-text {
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: rgba(250, 245, 240, 0.92);
+      margin: 0;
+    }
+
+    .unlock-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .unlock-status-text {
+      font-size: 0.85rem;
+      color: #F2B8C6;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       6. STAGE 3: OFFICIAL VIP BIRTHDAY PASS
+       ========================================================================== */
+    .vip-pass {
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(180deg, rgba(42, 23, 47, 0.96) 0%, rgba(23, 12, 26, 0.99) 100%);
+      border: 1.5px solid rgba(232, 197, 134, 0.55);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(232, 197, 134, 0.14);
+      text-align: left;
+      margin-bottom: 22px;
+      animation: borderShimmer 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes borderShimmer {
+      0% {
+        border-color: rgba(232, 197, 134, 0.42);
+        box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 20px rgba(232, 197, 134, 0.1);
+      }
+      100% {
+        border-color: rgba(232, 197, 134, 0.82);
+        box-shadow: 0 26px 65px rgba(0, 0, 0, 0.6), 0 0 34px rgba(232, 197, 134, 0.24);
+      }
+    }
+
+    .pass-header-bar {
+      background: linear-gradient(90deg, rgba(232, 197, 134, 0.16), rgba(242, 184, 198, 0.14), rgba(232, 197, 134, 0.16));
+      border-bottom: 1px solid rgba(232, 197, 134, 0.28);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-top-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E8C586;
+    }
+
+    .pass-admit-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(232, 197, 134, 0.18);
+      border: 1px solid rgba(232, 197, 134, 0.45);
+      color: #FAF5F0;
+    }
+
+    .pass-content {
+      padding: 26px 24px 24px 24px;
+    }
+
+    .pass-title {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-size: clamp(1.55rem, 4.2vw, 2rem);
+      font-weight: 700;
+      color: #E8C586;
+      text-align: center;
+      margin: 0 0 20px 0;
+    }
+
+    .pass-details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 500px) {
+      .pass-details-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .detail-box {
+      background: rgba(17, 9, 18, 0.65);
+      border: 1px solid rgba(232, 197, 134, 0.22);
+      border-radius: 16px;
+      padding: 13px 16px;
+    }
+
+    .detail-box.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E8C586;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #FAF5F0;
+    }
+
+    /* Perforated Tear Line with Side Notches */
+    .perforation-row {
+      position: relative;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      margin: 0 -24px 16px -24px;
+    }
+
+    .perforation-row::before {
+      content: '';
+      width: 100%;
+      border-top: 2px dashed rgba(232, 197, 134, 0.3);
+    }
+
+    .punch-hole {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: #110912;
+      border: 1.5px solid rgba(232, 197, 134, 0.45);
+      top: 0;
+    }
+
+    .punch-hole.left {
+      left: -13px;
+    }
+
+    .punch-hole.right {
+      right: -13px;
+    }
+
+    /* Interactive Drink Selector */
+    .drink-selector-block {
+      margin-bottom: 20px;
+    }
+
+    .drink-prompt-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E8C586;
+      margin-bottom: 10px;
+    }
+
+    .vip-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 500px) {
+      .vip-menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .vip-menu-item {
+      background: linear-gradient(135deg, rgba(232, 197, 134, 0.16) 0%, rgba(242, 184, 198, 0.1) 100%);
+      border: 1.5px solid rgba(232, 197, 134, 0.55);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(232, 197, 134, 0.12);
+    }
+
+    .vip-menu-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .vip-menu-category {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E8C586;
+    }
+
+    .vip-menu-value {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #FAF5F0;
+    }
+
+    .vip-menu-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F5DFB0 0%, #E8C586 100%);
+      color: #110912;
+      white-space: nowrap;
+    }
+
+    /* Heartfelt Note */
+    .note-card {
+      background: rgba(17, 9, 18, 0.68);
+      border: 1px solid rgba(242, 184, 198, 0.28);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .note-text {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #FAF5F0;
+      margin: 0 0 12px 0;
+    }
+
+    .note-signature {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #F2B8C6;
+      text-align: right;
+      margin: 0;
+    }
+
+    .btn-replay {
+      appearance: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: rgba(36, 20, 40, 0.9);
+      border: 1px solid rgba(232, 197, 134, 0.38);
+      color: #E8C586;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-replay:hover {
+      background: rgba(54, 30, 60, 0.96);
+      border-color: #E8C586;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-screen non-blocking confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-container">
+
+    <!-- ======================================================================
+         STAGE 1: PLAYFUL GREETING & DODGE MECHANICS
+         ====================================================================== -->
+    <section id="stage-1" class="stage is-active" aria-label="Birthday Invitation">
+      <div class="glass-panel">
+        <div class="pill-badge">CHAPTER 25 • DECEMBER 3</div>
+
+        <h1 class="hero-heading">
+          Happy 25th Birthday, <span class="gold-gradient-text">Vilma</span> ✨
+        </h1>
+
+        <p class="hero-sub">
+          I have a little birthday surprise waiting for you. Ready to unlock your plans?
+        </p>
+
+        <p id="dodge-hint" class="dodge-hint" aria-live="polite">
+          Tap below to unlock your birthday surprise ✨
+        </p>
+
+        <div class="cta-group">
+          <button type="button" id="yes-btn" class="btn-gold">
+            Yes, show me! 🥂
+          </button>
+          <button type="button" id="no-btn" class="btn-dodge">
+            No, I'm busy
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STAGE 2: INTERACTIVE CLUE CARDS (3 TAP-TO-REVEAL CARDS)
+         ====================================================================== -->
+    <section id="stage-2" class="stage" aria-label="Three Little Hints">
+      <div class="glass-panel">
+        <div class="pill-badge" id="hints-progress-badge">0 OF 3 HINTS REVEALED</div>
+
+        <h2 class="stage-title">Three Little Hints...</h2>
+        <p class="stage-subtitle">Tap each card to reveal what I've planned for you.</p>
+
+        <div class="clues-grid">
+          <!-- Card 1 -->
+          <div class="clue-card" data-index="0" role="button" tabindex="0" aria-label="Clue 01: The Vibe">
+            <div class="clue-side clue-front">
+              <div class="clue-mystery-icon">✨</div>
+              <span class="clue-badge">CLUE 01 • THE VIBE</span>
+              <span class="clue-tap-prompt">Tap to reveal</span>
+            </div>
+            <div class="clue-side clue-back">
+              <span class="clue-badge">CLUE 01 • THE VIBE</span>
+              <h3 class="clue-revealed-title">🛁 Private Jacuzzi Night — December 5th</h3>
+              <p class="clue-revealed-text">
+                A private apartment in Tirana with a warm jacuzzi all to ourselves.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="clue-card" data-index="1" role="button" tabindex="0" aria-label="Clue 02: What to Bring">
+            <div class="clue-side clue-front">
+              <div class="clue-mystery-icon">✨</div>
+              <span class="clue-badge">CLUE 02 • WHAT TO BRING</span>
+              <span class="clue-tap-prompt">Tap to reveal</span>
+            </div>
+            <div class="clue-side clue-back">
+              <span class="clue-badge">CLUE 02 • WHAT TO BRING</span>
+              <h3 class="clue-revealed-title">😉 Just You</h3>
+              <p class="clue-revealed-text">
+                Bring that hot body 😉
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="clue-card" data-index="2" role="button" tabindex="0" aria-label="Clue 03: The Evening">
+            <div class="clue-side clue-front">
+              <div class="clue-mystery-icon">✨</div>
+              <span class="clue-badge">CLUE 03 • THE EVENING</span>
+              <span class="clue-tap-prompt">Tap to reveal</span>
+            </div>
+            <div class="clue-side clue-back">
+              <span class="clue-badge">CLUE 03 • THE EVENING</span>
+              <h3 class="clue-revealed-title">🥂 Just Us</h3>
+              <p class="clue-revealed-text">
+                Just us, warm water, and zero rush.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="unlock-wrapper">
+          <button type="button" id="unlock-pass-btn" class="btn-gold" disabled>
+            Unlock Your Birthday Pass 🎟️
+          </button>
+          <p id="unlock-status-text" class="unlock-status-text">
+            Reveal all 3 cards above to unlock your pass
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         STAGE 3: OFFICIAL VIP BIRTHDAY PASS
+         ====================================================================== -->
+    <section id="stage-3" class="stage" aria-label="Official Birthday Pass">
+      <div id="vip-pass" class="vip-pass">
+        <div class="pass-header-bar">
+          <span class="pass-top-badge">OFFICIAL BIRTHDAY PASS • VIP ACCESS</span>
+          <span class="pass-admit-tag">ADMIT TWO</span>
+        </div>
+
+        <div class="pass-content">
+          <h2 class="pass-title">Birthday Jacuzzi Night</h2>
+
+          <div class="pass-details-grid">
+            <div class="detail-box">
+              <span class="detail-label">Guest</span>
+              <span class="detail-value">Vilma Ballhysa</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-label">Date</span>
+              <span class="detail-value">Saturday, December 5, 2026</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-label">Experience</span>
+              <span class="detail-value">Private Jacuzzi Night — December 5th (Tirana)</span>
+            </div>
+
+            <div class="detail-box">
+              <span class="detail-label">What to Bring</span>
+              <span class="detail-value">Just that hot body 😉</span>
+            </div>
+          </div>
+
+          <!-- Perforated Divider -->
+          <div class="perforation-row" aria-hidden="true">
+            <span class="punch-hole left"></span>
+            <span class="punch-hole right"></span>
+          </div>
+
+          <!-- VIP Menu: Champagne & Chocolate -->
+          <div class="drink-selector-block">
+            <span class="drink-prompt-label">Included VIP Menu for December 5th:</span>
+            <div class="vip-menu-grid">
+              <div class="vip-menu-item">
+                <div class="vip-menu-info">
+                  <span class="vip-menu-category">Drink</span>
+                  <span class="vip-menu-value">Champagne 🥂</span>
+                </div>
+                <span class="vip-menu-badge">Included</span>
+              </div>
+
+              <div class="vip-menu-item">
+                <div class="vip-menu-info">
+                  <span class="vip-menu-category">Food / Treat</span>
+                  <span class="vip-menu-value">Chocolate 🍫</span>
+                </div>
+                <span class="vip-menu-badge">Included</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Heartfelt Note -->
+          <div class="note-card">
+            <p class="note-text">
+              "Happy 25th birthday, my love! Here is to celebrating you properly. On Saturday, December 5th, leave everything else behind—our private Jacuzzi Night in Tirana is all set."
+            </p>
+            <p class="note-signature">With all my love, Fane ❤️</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="replay-confetti-btn" class="btn-replay">
+        Replay Confetti ✨
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. SELF-CONTAINED HTML5 CANVAS CONFETTI SYSTEM
+         ====================================================================== */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const CONFETTI_COLORS = ['#E8C586', '#F2B8C6', '#FAF5F0', '#E2859E'];
+
+      let particles = [];
+      let rafId = null;
+
+      function resizeConfettiCanvas() {
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resizeConfettiCanvas);
+      resizeConfettiCanvas();
+
+      function createParticle() {
+        const w = canvas ? canvas.width : window.innerWidth;
+        const h = canvas ? canvas.height : window.innerHeight;
+        return {
+          x: w * 0.5 + (Math.random() - 0.5) * (w * 0.45),
+          y: h * 0.45 + (Math.random() - 0.5) * 60,
+          vx: (Math.random() - 0.5) * 14,
+          vy: -(Math.random() * 11 + 5),
+          gravity: 0.28 + Math.random() * 0.12,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.04 + Math.random() * 0.04,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.18,
+          size: 6 + Math.random() * 6,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          alpha: 1
+        };
+      }
+
+      function animateConfetti() {
+        if (!ctx || !canvas) return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vy += p.gravity;
+          p.swayPhase += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.swayPhase) * 1.1;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+
+          if (p.y > canvas.height * 0.82) {
+            p.alpha -= 0.025;
+          }
+
+          if (p.y > canvas.height + 40 || p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'rect') {
+            ctx.fillRect(-p.size / 2, -p.size * 0.32, p.size, p.size * 0.64);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          rafId = null;
+        }
+      }
+
+      function startConfetti(count) {
+        if (!canvas || !ctx) return;
+        resizeConfettiCanvas();
+        const amount = typeof count === 'number' ? count : 120;
+        for (let i = 0; i < amount; i++) {
+          particles.push(createParticle());
+        }
+        if (!rafId) {
+          rafId = requestAnimationFrame(animateConfetti);
+        }
+      }
+
+      /* ======================================================================
+         2. STAGE NAVIGATION HELPER
+         ====================================================================== */
+      function showStage(stageId) {
+        const stages = document.querySelectorAll('.stage');
+        stages.forEach(function (stage) {
+          stage.classList.remove('is-active');
+        });
+
+        const target = document.getElementById(stageId);
+        if (target) {
+          target.classList.add('is-active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      /* ======================================================================
+         3. INTERACTIVE BINDINGS AFTER DOM READY
+         ====================================================================== */
+      function initApp() {
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const dodgeHint = document.getElementById('dodge-hint');
+
+        const DODGE_PHRASES = [
+          'Nice try 😉',
+          'Are you sure? 🤔',
+          'Wrong button! ✨',
+          'Not an option 💕',
+          'Just tap Yes! 🥂'
+        ];
+
+        let dodgeCount = 0;
+        let yesScale = 1;
+
+        function dodgeNoButton(e) {
+          if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+          if (!noBtn) return;
+
+          // Update witty prompt text
+          const phrase = DODGE_PHRASES[dodgeCount % DODGE_PHRASES.length];
+          noBtn.textContent = phrase;
+          if (dodgeHint) {
+            dodgeHint.textContent = phrase;
+          }
+          dodgeCount += 1;
+
+          // Smoothly grow the Yes button up to 1.32x
+          yesScale = Math.min(1.32, yesScale + 0.07);
+          if (yesBtn) {
+            yesBtn.style.transform = 'scale(' + yesScale.toFixed(2) + ')';
+          }
+
+          // Switch to fixed positioning and move inside safe viewport bounds (24px margin)
+          noBtn.style.position = 'fixed';
+          noBtn.style.zIndex = '50';
+
+          const margin = 24;
+          const btnRect = noBtn.getBoundingClientRect();
+          const btnW = btnRect.width || 150;
+          const btnH = btnRect.height || 48;
+
+          const minX = margin;
+          const maxX = Math.max(margin, window.innerWidth - btnW - margin);
+          const minY = margin;
+          const maxY = Math.max(margin, window.innerHeight - btnH - margin);
+
+          const randomX = Math.floor(minX + Math.random() * (maxX - minX));
+          const randomY = Math.floor(minY + Math.random() * (maxY - minY));
+
+          noBtn.style.left = randomX + 'px';
+          noBtn.style.top = randomY + 'px';
+        }
+
+        if (noBtn) {
+          noBtn.addEventListener('mouseenter', dodgeNoButton);
+          noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+          noBtn.addEventListener('click', dodgeNoButton);
+        }
+
+        if (yesBtn) {
+          yesBtn.addEventListener('click', function () {
+            if (noBtn) {
+              noBtn.style.display = 'none';
+            }
+            startConfetti(140);
+            showStage('stage-2');
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           STAGE 2: 3 TAP-TO-REVEAL CLUE CARDS
+           -------------------------------------------------------------------- */
+        const clueCards = document.querySelectorAll('.clue-card');
+        const hintsProgressBadge = document.getElementById('hints-progress-badge');
+        const unlockPassBtn = document.getElementById('unlock-pass-btn');
+        const unlockStatusText = document.getElementById('unlock-status-text');
+        const revealedSet = new Set();
+
+        function revealCard(card) {
+          if (!card) return;
+          const idx = card.getAttribute('data-index');
+
+          if (!card.classList.contains('is-revealed')) {
+            card.classList.add('is-revealed');
+            revealedSet.add(idx);
+            startConfetti(28);
+          }
+
+          const count = revealedSet.size;
+          if (hintsProgressBadge) {
+            hintsProgressBadge.textContent = count + ' OF 3 HINTS REVEALED';
+          }
+
+          if (count >= 3 && unlockPassBtn) {
+            unlockPassBtn.disabled = false;
+            if (unlockStatusText) {
+              unlockStatusText.textContent = 'All hints revealed! Your VIP pass is ready ✨';
+            }
+          }
+        }
+
+        clueCards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            revealCard(card);
+          });
+
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              revealCard(card);
+            }
+          });
+        });
+
+        if (unlockPassBtn) {
+          unlockPassBtn.addEventListener('click', function () {
+            if (unlockPassBtn.disabled) return;
+            startConfetti(140);
+            showStage('stage-3');
+          });
+        }
+
+        /* --------------------------------------------------------------------
+           STAGE 3: REPLAY CONFETTI BUTTON
+           -------------------------------------------------------------------- */
+        const replayConfettiBtn = document.getElementById('replay-confetti-btn');
+        if (replayConfettiBtn) {
+          replayConfettiBtn.addEventListener('click', function () {
+            startConfetti(140);
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
