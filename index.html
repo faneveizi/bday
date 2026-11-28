@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sq">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Happy 25th Birthday, Vilma ✨</title>
+  <title>Gëzuar 25-Vjetorin, Imush ✨</title>
   <style>
-    /* Luxury Deep Plum & Gold Design Tokens */
     :root {
-      --bg-deep: #120914;
-      --bg-plum: #241128;
-      --gold: #f5d08a;
-      --gold-dark: #c99749;
-      --rose: #e87a90;
+      --bg-deep: #140409;
+      --bg-velvet: #2c0914;
+      --champagne: #f3dec0;
+      --champagne-dark: #c9a675;
+      --rose: #ff8da1;
       --cream: #fdf6ec;
-      --muted: #cbb8c4;
-      --card-bg: rgba(34, 17, 38, 0.92);
-      --border-gold: rgba(245, 208, 138, 0.35);
+      --muted: #d8bcc4;
+      --card-bg: rgba(44, 9, 20, 0.94);
+      --border-champagne: rgba(243, 222, 192, 0.35);
     }
 
     * {
@@ -27,7 +26,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #2e1533 0%, var(--bg-deep) 70%);
+      background: radial-gradient(circle at top, #3b0d1b 0%, var(--bg-deep) 72%);
       color: var(--cream);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       display: flex;
@@ -38,7 +37,6 @@
       position: relative;
     }
 
-    /* Full-Screen Confetti Overlay */
     #confetti-canvas {
       position: fixed;
       inset: 0;
@@ -48,15 +46,14 @@
       z-index: 999;
     }
 
-    /* Floating Top-Right Music Pill */
     .music-toggle {
       position: fixed;
       top: 14px;
       right: 14px;
       z-index: 900;
-      background: rgba(34, 17, 38, 0.94);
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
+      background: rgba(44, 9, 20, 0.92);
+      border: 1px solid var(--border-champagne);
+      color: var(--champagne);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.8rem;
@@ -73,9 +70,84 @@
       display: inline-flex;
     }
 
+    /* WELCOME SPLASH OVERLAY */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: radial-gradient(circle at center, #380b19 0%, #140409 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .splash-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      border: 1px solid var(--border-champagne);
+      background: rgba(243, 222, 192, 0.08);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .splash-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      line-height: 1.3;
+      color: var(--cream);
+      margin-bottom: 10px;
+      max-width: 340px;
+    }
+
+    .splash-title span {
+      color: var(--champagne);
+    }
+
+    .splash-sub {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .btn-open {
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--champagne-dark) 100%);
+      color: #22060f;
+      border: none;
+      padding: 15px 36px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(243, 222, 192, 0.35);
+      animation: pulseBtn 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* MAIN CONTAINER */
     .container {
       width: 100%;
-      max-width: 480px;
+      max-width: 440px;
       position: relative;
       z-index: 10;
     }
@@ -85,7 +157,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: fadeUp 0.45s ease forwards;
+      animation: fadeUp 0.5s ease forwards;
     }
 
     .stage.active {
@@ -93,231 +165,144 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(16px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: rgba(245, 208, 138, 0.1);
-      color: var(--gold);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    h1, h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      color: var(--cream);
-      line-height: 1.25;
-    }
-
-    h1 {
-      font-size: 1.85rem;
-      margin-bottom: 10px;
-    }
-
-    h2 {
-      font-size: 1.55rem;
-      margin-bottom: 10px;
-    }
-
-    .highlight {
-      color: var(--gold);
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.55;
-      margin-bottom: 22px;
-    }
-
-    /* =========================================================
-       STAGE 1: 3-CARD INTERACTIVE KEEPSAKE STACK
-       ========================================================= */
-    .stack-header {
+    .header-tag {
       font-size: 0.78rem;
+      font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 700;
+      color: var(--champagne);
       margin-bottom: 18px;
     }
 
+    /* CARD STACK */
     .card-stack-area {
       position: relative;
       width: 100%;
-      max-width: 380px;
-      height: 430px;
-      margin: 0 auto 28px;
-      touch-action: pan-y;
+      height: 435px;
+      margin-bottom: 18px;
     }
 
     .keepsake-card {
       position: absolute;
       inset: 0;
-      background: linear-gradient(155deg, #2d1433 0%, #190a1d 100%);
-      border: 1.5px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 20px 18px;
+      background: linear-gradient(160deg, #330a17 0%, #1d050c 100%);
+      border: 1.5px solid var(--champagne);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
-      text-align: center;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
       user-select: none;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, border-color 0.3s ease;
     }
 
-    /* Layered Stack Tilts */
-    .keepsake-card[data-pos="0"] {
-      z-index: 30;
-      transform: translateY(0px) rotate(-1.5deg) scale(1);
-      border-color: var(--gold);
-    }
-
-    .keepsake-card[data-pos="1"] {
-      z-index: 20;
-      transform: translateY(12px) rotate(2.5deg) scale(0.96);
-      opacity: 0.92;
-    }
-
-    .keepsake-card[data-pos="2"] {
-      z-index: 10;
-      transform: translateY(24px) rotate(-2.5deg) scale(0.92);
-      opacity: 0.82;
-    }
-
-    /* Flick/Slide-Out Animations */
-    .keepsake-card.dismiss-left {
-      transform: translateX(-135%) translateY(-20px) rotate(-18deg) !important;
-      opacity: 0 !important;
-      pointer-events: none;
-    }
-
-    .keepsake-card.dismiss-right {
-      transform: translateX(135%) translateY(-20px) rotate(18deg) !important;
-      opacity: 0 !important;
-      pointer-events: none;
+    .keepsake-card.interactive {
+      cursor: pointer;
     }
 
     .card-inner-frame {
       width: 100%;
       height: 100%;
-      border: 1px dashed rgba(245, 208, 138, 0.28);
-      border-radius: 16px;
-      padding: 20px 14px;
+      border: 1px dashed rgba(243, 222, 192, 0.32);
+      border-radius: 18px;
+      padding: 20px 16px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-1 {
+      z-index: 3;
+      transform: rotate(-1.5deg) scale(1);
+    }
+
+    .card-2 {
+      z-index: 2;
+      transform: rotate(2deg) scale(0.96) translateY(8px);
+    }
+
+    .card-3 {
+      z-index: 1;
+      transform: rotate(-1deg) scale(0.92) translateY(16px);
+    }
+
+    .keepsake-card.swiped {
+      transform: translateX(120%) rotate(16deg) !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .keepsake-card.front {
+      transform: rotate(0deg) scale(1) translateY(0) !important;
+      z-index: 4;
     }
 
     .card-kicker {
       font-size: 0.72rem;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      letter-spacing: 1.8px;
-      color: var(--gold);
-      font-weight: 800;
+      color: var(--champagne);
+      font-weight: 700;
     }
 
-    .card-icon {
-      font-size: 2.1rem;
-      margin: 4px 0 6px;
+    .card-emoji {
+      font-size: 2.35rem;
+      margin: 4px 0;
     }
 
-    .card-title {
+    .keepsake-card h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.38rem;
-      color: var(--cream);
+      font-size: 1.55rem;
       line-height: 1.25;
-      margin-bottom: 8px;
+      color: var(--cream);
     }
 
-    .card-copy {
-      font-size: 0.93rem;
+    .keepsake-card p {
+      font-size: 0.94rem;
       line-height: 1.5;
       color: var(--muted);
+      max-width: 300px;
     }
 
     .card-action-hint {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      background: rgba(245, 208, 138, 0.12);
-      border: 1px solid rgba(245, 208, 138, 0.35);
-      color: var(--gold);
-      font-size: 0.78rem;
+      gap: 6px;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      color: var(--champagne);
+      background: rgba(243, 222, 192, 0.12);
+      border: 1px solid rgba(243, 222, 192, 0.32);
+      padding: 8px 16px;
+      border-radius: 999px;
       white-space: nowrap;
       max-width: 100%;
     }
 
-    .stack-dots {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-
-    .stack-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(245, 208, 138, 0.25);
-      transition: transform 0.25s ease, background 0.25s ease;
-    }
-
-    .stack-dot.active {
-      background: var(--gold);
-      transform: scale(1.3);
-    }
-
-    /* =========================================================
-       STAGE 2 SHARED CARD SHELL
-       ========================================================= */
-    .card {
-      width: 100%;
-      background: var(--card-bg);
-      border: 1px solid var(--border-gold);
-      border-radius: 24px;
-      padding: 30px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(12px);
-    }
-
-    /* =========================================================
-       CARD 3: EMBEDDED SCRATCH-OFF GOLDEN TICKET
-       ========================================================= */
-    .scratch-wrapper {
+    /* SCRATCH-OFF ON CARD 3 */
+    .scratch-box {
       position: relative;
       width: 100%;
-      height: 195px;
+      height: 165px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1.5px solid var(--gold);
-      margin: 10px 0;
+      border: 1.5px solid var(--champagne);
       touch-action: none;
-      user-select: none;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
 
     .scratch-secret {
       position: absolute;
       inset: 0;
-      background: linear-gradient(150deg, #240f29 0%, #140717 100%);
+      background: linear-gradient(150deg, #3b0d1b 0%, #1e050d 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -327,24 +312,24 @@
     }
 
     .scratch-secret small {
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--gold);
-      font-weight: 800;
-      margin-bottom: 6px;
+      letter-spacing: 1.5px;
+      color: var(--champagne);
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
     .scratch-secret strong {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 1.12rem;
       color: var(--cream);
-      line-height: 1.25;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      line-height: 1.3;
     }
 
     .scratch-secret span {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--rose);
       font-weight: 600;
     }
@@ -358,24 +343,70 @@
       transition: opacity 0.45s ease;
     }
 
-    .scratch-status {
+    .scratch-hint {
       font-size: 0.8rem;
-      color: var(--gold);
-      font-weight: 600;
-      min-height: 18px;
+      color: var(--muted);
     }
 
-    /* =========================================================
-       STAGE 2: OFFICIAL VIP BIRTHDAY PASS
-       ========================================================= */
+    .dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(243, 222, 192, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      border-radius: 999px;
+      background: var(--champagne);
+    }
+
+    /* STAGE 2: VIP BIRTHDAY PASS */
+    .vip-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-champagne);
+      border-radius: 24px;
+      padding: 26px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-champagne);
+      background: rgba(243, 222, 192, 0.1);
+      color: var(--champagne);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .vip-card h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+
     .ticket {
       width: 100%;
-      background: linear-gradient(160deg, #2b1330 0%, #190b1d 100%);
-      border: 1.5px solid var(--gold);
+      background: linear-gradient(160deg, #380c19 0%, #1d050c 100%);
+      border: 1.5px solid var(--champagne);
       border-radius: 20px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       text-align: left;
-      position: relative;
       margin-bottom: 18px;
     }
 
@@ -383,25 +414,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      border-bottom: 1px dashed rgba(245, 208, 138, 0.35);
-      padding-bottom: 14px;
-      margin-bottom: 16px;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(243, 222, 192, 0.35);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .ticket-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.15rem;
-      color: var(--gold);
+      font-size: 1.05rem;
+      color: var(--champagne);
       font-weight: 700;
     }
 
     .ticket-tag {
-      background: var(--gold);
-      color: #1c0d1f;
-      font-size: 0.68rem;
+      background: var(--champagne);
+      color: #22060f;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 5px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
       letter-spacing: 1px;
       white-space: nowrap;
@@ -409,12 +440,12 @@
     }
 
     .ticket-row {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .ticket-row span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 1.2px;
       color: var(--muted);
@@ -422,7 +453,7 @@
     }
 
     .ticket-row strong {
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: var(--cream);
     }
 
@@ -431,14 +462,14 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       width: 100%;
-      margin: 16px 0;
-      padding-top: 14px;
-      border-top: 1px dashed rgba(245, 208, 138, 0.35);
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(243, 222, 192, 0.35);
     }
 
     .menu-item {
-      background: rgba(245, 208, 138, 0.1);
-      border: 1px solid rgba(245, 208, 138, 0.3);
+      background: rgba(243, 222, 192, 0.08);
+      border: 1px solid rgba(243, 222, 192, 0.28);
       border-radius: 12px;
       padding: 12px 8px;
       display: flex;
@@ -451,15 +482,15 @@
 
     .menu-item small {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: var(--gold);
+      color: var(--champagne);
       margin-bottom: 4px;
     }
 
     .menu-item strong {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.3;
       color: var(--cream);
     }
@@ -467,42 +498,31 @@
     .love-note {
       background: rgba(255, 255, 255, 0.04);
       border-radius: 12px;
-      padding: 14px;
-      font-size: 0.92rem;
+      padding: 13px;
+      font-size: 0.9rem;
       line-height: 1.55;
       color: var(--cream);
-      margin-top: 14px;
+      margin-top: 12px;
     }
 
-    .signature-btn {
-      display: inline-block;
-      margin-top: 10px;
-      background: none;
-      border: none;
-      padding: 4px 0;
+    .signature {
+      margin-top: 8px;
       font-family: Georgia, "Times New Roman", serif;
       font-style: italic;
-      font-size: 0.95rem;
-      color: var(--gold);
+      color: var(--champagne);
       font-weight: 700;
       cursor: pointer;
-      text-align: left;
-      transition: opacity 0.2s ease;
-    }
-
-    .signature-btn:hover {
-      opacity: 0.85;
+      display: inline-block;
     }
 
     .secret-ps {
       display: none;
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px dashed rgba(245, 208, 138, 0.3);
-      font-size: 0.88rem;
-      line-height: 1.5;
+      border-top: 1px dashed rgba(243, 222, 192, 0.3);
+      font-size: 0.85rem;
       color: var(--rose);
-      font-style: italic;
+      font-style: normal;
       animation: fadeUp 0.35s ease forwards;
     }
 
@@ -510,445 +530,281 @@
       display: block;
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      padding: 12px 24px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: rgba(245, 208, 138, 0.12);
-    }
-
-    /* =========================================================
-       STAGE 0: LUXURY WELCOME SPLASH SCREEN
-       ========================================================= */
-    .splash-card {
-      width: 100%;
-      background: linear-gradient(155deg, rgba(45, 20, 51, 0.96) 0%, rgba(25, 10, 29, 0.98) 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: 26px;
-      padding: 42px 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(245, 208, 138, 0.12);
-      backdrop-filter: blur(14px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .splash-crest {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(245, 208, 138, 0.25), rgba(201, 151, 73, 0.08));
-      border: 1.5px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      margin-bottom: 18px;
-      box-shadow: 0 0 25px rgba(245, 208, 138, 0.22);
-    }
-
-    .splash-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.9rem;
-      color: var(--cream);
-      line-height: 1.25;
-      margin-bottom: 12px;
-    }
-
-    .splash-copy {
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 310px;
-      margin-bottom: 28px;
-    }
-
-    .btn-open-splash {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #ffe3a8 0%, var(--gold) 50%, var(--gold-dark) 100%);
-      color: #1c0d1f;
+    .btn-champagne {
+      background: linear-gradient(135deg, var(--champagne) 0%, var(--champagne-dark) 100%);
+      color: #22060f;
+      padding: 13px 26px;
+      font-size: 0.92rem;
+      font-weight: 800;
       border: none;
       border-radius: 999px;
-      padding: 15px 34px;
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(245, 208, 138, 0.42), 0 0 18px rgba(245, 208, 138, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      animation: glowPulse 2.2s infinite ease-in-out;
-    }
-
-    .btn-open-splash:hover {
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 14px 34px rgba(245, 208, 138, 0.55);
-    }
-
-    .btn-open-splash:active {
-      transform: scale(0.97);
-    }
-
-    @keyframes glowPulse {
-      0%, 100% { box-shadow: 0 10px 28px rgba(245, 208, 138, 0.4), 0 0 16px rgba(245, 208, 138, 0.22); }
-      50% { box-shadow: 0 12px 34px rgba(245, 208, 138, 0.62), 0 0 26px rgba(245, 208, 138, 0.42); }
+      box-shadow: 0 8px 20px rgba(243, 222, 192, 0.3);
     }
   </style>
 </head>
 <body>
-  <!-- Full-Screen Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Local Song Audio (Triggered synchronously when user taps "Tap to Open ✨") -->
   <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
-  <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">
-    🔊 Music On
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="Ndrysho muzikën">
+    🔊 Muzika On
   </button>
 
+  <!-- WELCOME SPLASH OVERLAY -->
+  <div id="splash-overlay" class="splash-overlay">
+    <div class="splash-tag">Për Imushin ✨</div>
+    <h1 class="splash-title">Një dhuratë speciale për <span>25-vjetorin</span> tënd</h1>
+    <p class="splash-sub">Ngrije zërin e telefonit dhe hap surprizën tënde.</p>
+    <button type="button" id="open-btn" class="btn-open">Hape ✨</button>
+  </div>
+
   <main class="container">
-    <!-- =========================================================
-         STAGE 0: LUXURY WELCOME SPLASH SCREEN
-         ========================================================= -->
-    <section id="stage-0" class="stage active">
-      <div class="splash-card">
-        <div class="splash-crest">💌</div>
-        <div class="badge">Chapter 25 • Vilma Ballhysa</div>
-        <h1 class="splash-title">A Special Delivery for <span class="highlight">Imush</span> ✨</h1>
-        <p class="splash-copy">
-          Turn your sound up and tap below to open your 25th birthday surprise.
-        </p>
-        <button type="button" id="open-splash-btn" class="btn-open-splash">
-          Tap to Open ✨
-        </button>
-      </div>
-    </section>
+    <!-- STAGE 1: 3-CARD KEEPSAKE STACK -->
+    <section id="stage-1" class="stage active">
+      <div class="header-tag">25 Vjet të Imushit ✨</div>
 
-    <!-- =========================================================
-         STAGE 1: 3-CARD PERSONALIZED KEEPSAKE STACK
-         ========================================================= -->
-    <section id="stage-1" class="stage">
-      <div class="stack-header">For Imush • Chapter 25 ✨</div>
-
-      <div class="card-stack-area" id="card-stack">
-        <!-- Card 1: Lunchtime Coffee at Bar Neighbours, Elbasan -->
-        <article class="keepsake-card" data-index="0" data-pos="0">
+      <div class="card-stack-area">
+        <!-- CARD 1 -->
+        <div class="keepsake-card card-1 interactive" id="card-1">
           <div class="card-inner-frame">
-            <span class="card-kicker">Where It Started</span>
-            <div>
-              <div class="card-icon">☕</div>
-              <h2 class="card-title">Bar Neighbours, <span class="highlight">Elbasan</span></h2>
-              <p class="card-copy">
-                Who knew a simple lunchtime coffee at Bar Neighbours in Elbasan would turn into my favorite story? Celebrating 25 years of you today, Imush.
-              </p>
-            </div>
-            <span class="card-action-hint">Next Memory →</span>
+            <span class="card-kicker">Aty Ku Filloi Gjithçka</span>
+            <div class="card-emoji">☕</div>
+            <h2>Bar Neighbours, Elbasan</h2>
+            <p>
+              Një kafe dreke te Bar Neighbours në Elbasan... dhe ja ku jemi sot, duke festuar 25-vjetorin tënd.
+            </p>
+            <div class="card-action-hint">Preke për kartën tjetër →</div>
           </div>
-        </article>
+        </div>
 
-        <!-- Card 2: December 3 -> December 5 -->
-        <article class="keepsake-card" data-index="1" data-pos="1">
+        <!-- CARD 2 -->
+        <div class="keepsake-card card-2 interactive" id="card-2">
           <div class="card-inner-frame">
-            <span class="card-kicker">Chapter 25 • For My Imush</span>
-            <div>
-              <div class="card-icon">🥂</div>
-              <h2 class="card-title">Two Days of <span class="highlight">Celebrating</span></h2>
-              <p class="card-copy">
-                First, a sweet birthday gift at home ... and then the real celebration waiting for just the two of us on Saturday, December 5th.
-              </p>
-            </div>
-            <span class="card-action-hint">Tap for your Golden Ticket →</span>
+            <span class="card-kicker">Për Imushin Tim</span>
+            <div class="card-emoji">🥂</div>
+            <h2>Ditë Festimi</h2>
+            <p>
+              Një dhuratë në shtëpi... dhe surpriza e vërtetë që na pret të shtunën, më 5 Dhjetor.
+            </p>
+            <div class="card-action-hint">Preke për biletën e artë →</div>
           </div>
-        </article>
+        </div>
 
-        <!-- Card 3: Embedded Metallic Gold Scratch-Off Ticket -->
-        <article class="keepsake-card" data-index="2" data-pos="2">
+        <!-- CARD 3: SCRATCH-OFF GOLDEN TICKET -->
+        <div class="keepsake-card card-3" id="card-3">
           <div class="card-inner-frame">
-            <span class="card-kicker">Your Golden Ticket 🎟️</span>
+            <span class="card-kicker">Bileta Jote VIP</span>
+            <h2>Zbulo Surprizën</h2>
 
-            <div class="scratch-wrapper" id="scratch-wrapper">
+            <div class="scratch-box" id="scratch-box">
               <div class="scratch-secret">
-                <small>Saturday • December 5, 2026</small>
-                <strong>Private Jacuzzi Night (Tirana)</strong>
-                <span>Dress Code: Bring that hot body 😉</span>
+                <small>E Shtunë • 5 Dhjetor 2026</small>
+                <strong>Natë Private me Xhakuzi (Tiranë)</strong>
+                <span>Kodi i veshjes: Sill trupin tënd mamacita 😉</span>
               </div>
               <canvas id="scratch-canvas"></canvas>
             </div>
 
-            <p class="scratch-status" id="scratch-status">Rub the gold foil with your thumb ✨</p>
+            <span class="scratch-hint" id="scratch-hint">Gërvishte letrën e artë me gisht ✨</span>
           </div>
-        </article>
+        </div>
       </div>
 
-      <div class="stack-dots" id="stack-dots">
-        <span class="stack-dot active"></span>
-        <span class="stack-dot"></span>
-        <span class="stack-dot"></span>
+      <div class="dots">
+        <span class="dot active" id="dot-1"></span>
+        <span class="dot" id="dot-2"></span>
+        <span class="dot" id="dot-3"></span>
       </div>
     </section>
 
-    <!-- =========================================================
-         STAGE 2: OFFICIAL VIP BIRTHDAY PASS
-         ========================================================= -->
+    <!-- STAGE 2: FULL VIP BIRTHDAY PASS -->
     <section id="stage-2" class="stage">
-      <div class="card">
-        <div class="badge">Official Invitation</div>
-        <h2>Your VIP Birthday Pass 🎟️</h2>
+      <div class="vip-card">
+        <div class="badge">Ftesë Zyrtare</div>
+        <h1>Pasaporta Jote VIP 🎟️</h1>
 
         <div class="ticket">
           <div class="ticket-header">
-            <div class="ticket-title">VILMA'S 25TH CELEBRATION</div>
-            <div class="ticket-tag">VIP FOR TWO</div>
+            <div class="ticket-title">25-VJETORI I IMUSHIT</div>
+            <div class="ticket-tag">VIP PËR DY</div>
           </div>
 
           <div class="ticket-row">
-            <span>Guest of Honor</span>
-            <strong>Vilma Ballhysa (Imush ❤️)</strong>
+            <span>E Ftuara e Nderit</span>
+            <strong>Vilma Ballhysa (Imush)</strong>
           </div>
 
           <div class="ticket-row">
-            <span>Date</span>
-            <strong>Saturday, December 5, 2026</strong>
+            <span>Data</span>
+            <strong>E Shtunë, 5 Dhjetor 2026</strong>
           </div>
 
           <div class="ticket-row">
-            <span>Experience</span>
-            <strong>Private Jacuzzi Night — December 5th (Tirana)</strong>
+            <span>Eksperienca</span>
+            <strong>Natë Private me Xhakuzi — 5 Dhjetor (Tiranë)</strong>
           </div>
 
           <div class="ticket-row">
-            <span>Dress Code</span>
-            <strong>Bring that hot body 😉</strong>
+            <span>Kodi i Veshjes</span>
+            <strong>Sill trupin tënd mamacita 😉</strong>
           </div>
 
           <div class="menu-box">
             <div class="menu-item">
-              <small>Drink</small>
-              <strong>Champagne 🥂</strong>
+              <small>Pija</small>
+              <strong>Shampanjë 🥂</strong>
             </div>
             <div class="menu-item">
-              <small>Food</small>
-              <strong>Snacks &amp; Chocolate 🍫</strong>
+              <small>Ushqimi</small>
+              <strong>Snacks &amp; Çokollatë 🍫</strong>
             </div>
           </div>
 
           <div class="love-note">
-            Happy 25th birthday, Imush! From Bar Neighbours in Elbasan to warm water, champagne, and zero rush in Tirana—here is to celebrating you and making unforgettable memories.
-            <div>
-              <button type="button" id="signature-btn" class="signature-btn">With all my love, Fane ❤️ (tap me)</button>
+            Gëzuar 25-vjetorin, Imush! Gëzuar për ty, për një mbrëmje relaksi në ujë të ngrohtë bashkë dhe për kujtime të paharrueshme.
+            <div class="signature" id="signature-btn" title="Preke për një shënim sekret">
+              Me gjithë dashurinë time, Fane ❤️
             </div>
-            <div id="secret-ps" class="secret-ps">
-              P.S. Can't wait to see you on Saturday. Get ready to relax and let me spoil you. ✨
+            <div class="secret-ps" id="secret-ps">
+              P.S. Nga ajo kafe dreke te Bar Neighbours e deri sot, çdo moment me ty është i preferuari im. Mezi pres të shtunën! ✨
             </div>
           </div>
         </div>
 
-        <button type="button" id="replay-btn" class="btn-outline">Replay Confetti ✨</button>
+        <button type="button" id="replay-btn" class="btn-champagne">Hidh Konfeti Përsëri ✨</button>
       </div>
     </section>
   </main>
 
   <script>
     (function () {
-      const stage0 = document.getElementById("stage-0");
       const stage1 = document.getElementById("stage-1");
       const stage2 = document.getElementById("stage-2");
-      const openSplashBtn = document.getElementById("open-splash-btn");
 
-      /* =========================================================
-         AUDIO ENGINE (Synchronous Playback on Splash Tap)
-         ========================================================= */
+      const splashOverlay = document.getElementById("splash-overlay");
+      const openBtn = document.getElementById("open-btn");
+
+      const card1 = document.getElementById("card-1");
+      const card2 = document.getElementById("card-2");
+      const card3 = document.getElementById("card-3");
+
+      const dot1 = document.getElementById("dot-1");
+      const dot2 = document.getElementById("dot-2");
+      const dot3 = document.getElementById("dot-3");
+
+      const scratchBox = document.getElementById("scratch-box");
+      const scratchCanvas = document.getElementById("scratch-canvas");
+      const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+      const scratchHint = document.getElementById("scratch-hint");
+
+      const signatureBtn = document.getElementById("signature-btn");
+      const secretPs = document.getElementById("secret-ps");
+      const replayBtn = document.getElementById("replay-btn");
+
+      /* Audio (song.mp3 only) */
       const bgMusic = document.getElementById("bg-music");
       const musicToggle = document.getElementById("music-toggle");
       let isPlaying = false;
 
-      function startMusicSync() {
-        bgMusic.volume = 1.0;
-        const playPromise = bgMusic.play();
-        musicToggle.classList.add("visible");
-
-        if (playPromise !== undefined) {
-          playPromise
-            .then(function () {
-              isPlaying = true;
-              musicToggle.textContent = "🔊 Music On";
-            })
-            .catch(function () {
-              isPlaying = false;
-              musicToggle.textContent = "🔇 Music Off";
-            });
-        } else {
-          isPlaying = true;
-          musicToggle.textContent = "🔊 Music On";
-        }
+      function startMusic() {
+        bgMusic.volume = 0.85;
+        bgMusic.play()
+          .then(function () {
+            isPlaying = true;
+            musicToggle.classList.add("visible");
+            musicToggle.textContent = "🔊 Muzika On";
+          })
+          .catch(function () {
+            musicToggle.classList.add("visible");
+            musicToggle.textContent = "🔇 Muzika Off";
+          });
       }
 
-      // Open Splash Screen -> Start song.mp3 immediately & reveal Card 1
-      openSplashBtn.addEventListener("click", function () {
-        startMusicSync();
-        launchConfetti(70);
-        stage0.classList.remove("active");
-        stage1.classList.add("active");
+      openBtn.addEventListener("click", function () {
+        startMusic();
+        splashOverlay.classList.add("hidden");
+        launchConfetti(80);
       });
 
-      musicToggle.addEventListener("click", function (e) {
-        e.stopPropagation();
+      musicToggle.addEventListener("click", function () {
         if (isPlaying) {
           bgMusic.pause();
           isPlaying = false;
-          musicToggle.textContent = "🔇 Music Off";
+          musicToggle.textContent = "🔇 Muzika Off";
         } else {
-          bgMusic.volume = 1.0;
           bgMusic.play()
             .then(function () {
               isPlaying = true;
-              musicToggle.textContent = "🔊 Music On";
+              musicToggle.textContent = "🔊 Muzika On";
             })
-            .catch(function () {
-              isPlaying = false;
-              musicToggle.textContent = "🔇 Music Off";
-            });
+            .catch(function () {});
         }
       });
 
-      /* =========================================================
-         STAGE 1: 3-CARD KEEPSAKE STACK (CARDS 1 & 2 FLICK TO CARD 3)
-         ========================================================= */
-      const cards = Array.from(document.querySelectorAll(".keepsake-card"));
-      const dots = Array.from(document.querySelectorAll(".stack-dot"));
-      let currentCardIdx = 0;
+      /* Card Stack Transitions */
+      let step = 1;
 
-      function updateDots(activeIdx) {
-        dots.forEach(function (dot, i) {
-          if (i === activeIdx) {
-            dot.classList.add("active");
-          } else {
-            dot.classList.remove("active");
-          }
-        });
-      }
-
-      function advanceStack(direction) {
-        // Card 3 (index 2) is the scratch-off ticket; do not dismiss it on tap
-        if (currentCardIdx >= cards.length - 1) return;
-
-        const activeCard = cards[currentCardIdx];
-        if (!activeCard) return;
-
-        // Flick current card away
-        activeCard.classList.add(direction === "right" ? "dismiss-right" : "dismiss-left");
-        currentCardIdx += 1;
-        updateDots(currentCardIdx);
-
-        // Promote remaining cards forward in the stack
-        for (let i = currentCardIdx; i < cards.length; i++) {
-          cards[i].setAttribute("data-pos", String(i - currentCardIdx));
-        }
-
-        // Initialize the metallic gold scratch-off canvas when Card 3 reaches front
-        if (currentCardIdx === 2) {
-          setTimeout(initScratchCard, 120);
-        }
-      }
-
-      // Support both taps and horizontal finger swipes on Cards 1 & 2
-      cards.forEach(function (card, idx) {
-        if (idx === 2) return; // Card 3 handles scratch touch events directly
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-
-        card.addEventListener("touchstart", function (e) {
-          if (idx !== currentCardIdx) return;
-          if (e.touches.length > 0) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        card.addEventListener("touchend", function (e) {
-          if (idx !== currentCardIdx) return;
-          if (e.changedTouches.length > 0) {
-            const dx = e.changedTouches[0].clientX - touchStartX;
-            const dy = e.changedTouches[0].clientY - touchStartY;
-
-            if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
-              e.preventDefault();
-              advanceStack(dx > 0 ? "right" : "left");
-            } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
-              e.preventDefault();
-              advanceStack("left");
-            }
-          }
-        });
-
-        card.addEventListener("click", function () {
-          if (idx !== currentCardIdx) return;
-          advanceStack("left");
-        });
+      card1.addEventListener("click", function () {
+        if (step !== 1) return;
+        step = 2;
+        card1.classList.add("swiped");
+        card2.classList.add("front");
+        dot1.classList.remove("active");
+        dot2.classList.add("active");
       });
 
-      /* =========================================================
-         CARD 3: METALLIC GOLD SCRATCH-OFF TICKET
-         ========================================================= */
-      const scratchWrapper = document.getElementById("scratch-wrapper");
-      const scratchCanvas = document.getElementById("scratch-canvas");
-      const sCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
-      const scratchStatus = document.getElementById("scratch-status");
+      card2.addEventListener("click", function () {
+        if (step !== 2) return;
+        step = 3;
+        card2.classList.add("swiped");
+        card3.classList.add("front");
+        dot2.classList.remove("active");
+        dot3.classList.add("active");
+        setTimeout(initScratchFoil, 150);
+      });
 
+      /* Scratch-Off Gold Foil */
       let isScratching = false;
       let scratchCompleted = false;
 
-      function initScratchCard() {
-        const w = scratchWrapper.clientWidth || 300;
-        const h = scratchWrapper.clientHeight || 195;
+      function initScratchFoil() {
+        const w = scratchBox.clientWidth;
+        const h = scratchBox.clientHeight;
         scratchCanvas.width = w;
         scratchCanvas.height = h;
 
         const foilGrad = sCtx.createLinearGradient(0, 0, w, h);
-        foilGrad.addColorStop(0, "#d9a246");
-        foilGrad.addColorStop(0.35, "#ffe4a3");
-        foilGrad.addColorStop(0.65, "#c88d32");
-        foilGrad.addColorStop(1, "#f5d08a");
+        foilGrad.addColorStop(0, "#c9a675");
+        foilGrad.addColorStop(0.35, "#f7e7ce");
+        foilGrad.addColorStop(0.65, "#b8915c");
+        foilGrad.addColorStop(1, "#f3dec0");
 
         sCtx.globalCompositeOperation = "source-over";
         sCtx.fillStyle = foilGrad;
         sCtx.fillRect(0, 0, w, h);
 
-        // Diagonal metallic shimmer lines
-        sCtx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        sCtx.strokeStyle = "rgba(255, 255, 255, 0.25)";
         sCtx.lineWidth = 2;
-        for (let i = -h; i < w + h; i += 24) {
+        for (let i = -h; i < w + h; i += 22) {
           sCtx.beginPath();
           sCtx.moveTo(i, 0);
           sCtx.lineTo(i + h, h);
           sCtx.stroke();
         }
 
-        // Foil overlay text
-        sCtx.fillStyle = "#2b1330";
+        sCtx.fillStyle = "#2c0914";
         sCtx.font = "800 14px -apple-system, BlinkMacSystemFont, sans-serif";
         sCtx.textAlign = "center";
         sCtx.textBaseline = "middle";
-        sCtx.fillText("✨ SCRATCH HERE TO REVEAL ✨", w / 2, h / 2 - 11);
+        sCtx.fillText("✨ GËRVISHTE KËTU ✨", w / 2, h / 2 - 10);
 
         sCtx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
-        sCtx.fillText("Rub with your thumb", w / 2, h / 2 + 13);
+        sCtx.fillText("Fërkoje me gisht për të zbuluar", w / 2, h / 2 + 12);
       }
 
       function scratchAt(clientX, clientY) {
-        if (scratchCompleted || currentCardIdx !== 2) return;
+        if (scratchCompleted) return;
         const rect = scratchCanvas.getBoundingClientRect();
         const x = clientX - rect.left;
         const y = clientY - rect.top;
@@ -966,25 +822,25 @@
         const h = scratchCanvas.height;
         const pixels = sCtx.getImageData(0, 0, w, h).data;
         let cleared = 0;
-        const step = 16;
+        const stepSize = 16;
 
-        for (let i = 3; i < pixels.length; i += 4 * step) {
+        for (let i = 3; i < pixels.length; i += 4 * stepSize) {
           if (pixels[i] === 0) cleared += 1;
         }
 
-        const totalSampled = pixels.length / (4 * step);
+        const totalSampled = pixels.length / (4 * stepSize);
         const percent = (cleared / totalSampled) * 100;
 
-        if (percent > 50 && !scratchCompleted) {
+        if (percent > 52 && !scratchCompleted) {
           scratchCompleted = true;
           scratchCanvas.style.opacity = "0";
-          scratchStatus.textContent = "✨ Unlocked! Opening your VIP Pass...";
+          scratchHint.textContent = "✨ U hap! Po shfaqet Pasaporta jote VIP...";
           launchConfetti(160);
 
           setTimeout(function () {
             stage1.classList.remove("active");
             stage2.classList.add("active");
-          }, 1250);
+          }, 1150);
         }
       }
 
@@ -1004,7 +860,6 @@
 
       scratchCanvas.addEventListener("touchstart", function (e) {
         e.preventDefault();
-        e.stopPropagation();
         isScratching = true;
         if (e.touches.length > 0) {
           scratchAt(e.touches[0].clientX, e.touches[0].clientY);
@@ -1013,37 +868,25 @@
 
       scratchCanvas.addEventListener("touchmove", function (e) {
         e.preventDefault();
-        e.stopPropagation();
         if (!isScratching || e.touches.length === 0) return;
         scratchAt(e.touches[0].clientX, e.touches[0].clientY);
       }, { passive: false });
 
-      scratchCanvas.addEventListener("touchend", function (e) {
-        e.stopPropagation();
+      scratchCanvas.addEventListener("touchend", function () {
         isScratching = false;
       });
 
-      /* =========================================================
-         STAGE 2: SIGNATURE EASTER EGG & CONFETTI REPLAY
-         ========================================================= */
-      const signatureBtn = document.getElementById("signature-btn");
-      const secretPs = document.getElementById("secret-ps");
-
+      /* Secret P.S. Easter Egg on Signature */
       signatureBtn.addEventListener("click", function () {
         secretPs.classList.toggle("revealed");
-        if (secretPs.classList.contains("revealed")) {
-          launchConfetti(55);
-        }
+        launchConfetti(50);
       });
 
-      const replayBtn = document.getElementById("replay-btn");
       replayBtn.addEventListener("click", function () {
         launchConfetti(160);
       });
 
-      /* =========================================================
-         CONFETTI PARTICLE ENGINE
-         ========================================================= */
+      /* Confetti Engine */
       const canvas = document.getElementById("confetti-canvas");
       const ctx = canvas.getContext("2d");
       let particles = [];
@@ -1059,7 +902,7 @@
 
       function launchConfetti(count) {
         resizeCanvas();
-        const colors = ["#f5d08a", "#e87a90", "#fdf6ec", "#c99749", "#ff9ebb"];
+        const colors = ["#f3dec0", "#ff8da1", "#fdf6ec", "#c9a675", "#d94e67"];
 
         for (let i = 0; i < count; i++) {
           particles.push({
