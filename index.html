@@ -525,23 +525,120 @@
     .btn-outline:hover {
       background: rgba(245, 208, 138, 0.12);
     }
+
+    /* =========================================================
+       STAGE 0: LUXURY WELCOME SPLASH SCREEN
+       ========================================================= */
+    .splash-card {
+      width: 100%;
+      background: linear-gradient(155deg, rgba(45, 20, 51, 0.96) 0%, rgba(25, 10, 29, 0.98) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 42px 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(245, 208, 138, 0.12);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .splash-crest {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(245, 208, 138, 0.25), rgba(201, 151, 73, 0.08));
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 18px;
+      box-shadow: 0 0 25px rgba(245, 208, 138, 0.22);
+    }
+
+    .splash-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.9rem;
+      color: var(--cream);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .splash-copy {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 310px;
+      margin-bottom: 28px;
+    }
+
+    .btn-open-splash {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffe3a8 0%, var(--gold) 50%, var(--gold-dark) 100%);
+      color: #1c0d1f;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(245, 208, 138, 0.42), 0 0 18px rgba(245, 208, 138, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: glowPulse 2.2s infinite ease-in-out;
+    }
+
+    .btn-open-splash:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 34px rgba(245, 208, 138, 0.55);
+    }
+
+    .btn-open-splash:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(245, 208, 138, 0.4), 0 0 16px rgba(245, 208, 138, 0.22); }
+      50% { box-shadow: 0 12px 34px rgba(245, 208, 138, 0.62), 0 0 26px rgba(245, 208, 138, 0.42); }
+    }
   </style>
 </head>
 <body>
   <!-- Full-Screen Confetti Canvas -->
   <canvas id="confetti-canvas"></canvas>
 
-  <!-- Local Song Audio (Autoplay on load + first-touch fallback for mobile browsers) -->
-  <audio id="bg-music" src="song.mp3" autoplay loop preload="auto"></audio>
-  <button type="button" id="music-toggle" class="music-toggle visible" aria-label="Toggle music">
+  <!-- Local Song Audio (Triggered synchronously when user taps "Tap to Open ✨") -->
+  <audio id="bg-music" src="song.mp3" loop preload="auto"></audio>
+  <button type="button" id="music-toggle" class="music-toggle" aria-label="Toggle music">
     🔊 Music On
   </button>
 
   <main class="container">
     <!-- =========================================================
+         STAGE 0: LUXURY WELCOME SPLASH SCREEN
+         ========================================================= -->
+    <section id="stage-0" class="stage active">
+      <div class="splash-card">
+        <div class="splash-crest">💌</div>
+        <div class="badge">Chapter 25 • Vilma Ballhysa</div>
+        <h1 class="splash-title">A Special Delivery for <span class="highlight">Imush</span> ✨</h1>
+        <p class="splash-copy">
+          Turn your sound up and tap below to open your 25th birthday surprise.
+        </p>
+        <button type="button" id="open-splash-btn" class="btn-open-splash">
+          Tap to Open ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
          STAGE 1: 3-CARD PERSONALIZED KEEPSAKE STACK
          ========================================================= -->
-    <section id="stage-1" class="stage active">
+    <section id="stage-1" class="stage">
       <div class="stack-header">For Imush • Chapter 25 ✨</div>
 
       <div class="card-stack-area" id="card-stack">
@@ -664,74 +761,63 @@
 
   <script>
     (function () {
+      const stage0 = document.getElementById("stage-0");
       const stage1 = document.getElementById("stage-1");
       const stage2 = document.getElementById("stage-2");
+      const openSplashBtn = document.getElementById("open-splash-btn");
 
       /* =========================================================
-         AUDIO ENGINE (Immediate Autoplay + First-Touch Unlock)
+         AUDIO ENGINE (Synchronous Playback on Splash Tap)
          ========================================================= */
       const bgMusic = document.getElementById("bg-music");
       const musicToggle = document.getElementById("music-toggle");
       let isPlaying = false;
-      let userMuted = false;
 
-      function unlockAndPlayMusic() {
-        if (userMuted || isPlaying) return;
-        bgMusic.volume = 0.7;
-
+      function startMusicSync() {
+        bgMusic.volume = 1.0;
         const playPromise = bgMusic.play();
+        musicToggle.classList.add("visible");
+
         if (playPromise !== undefined) {
           playPromise
             .then(function () {
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
-              removeUnlockListeners();
             })
             .catch(function () {
               isPlaying = false;
-              musicToggle.textContent = "🔇 Tap for Music";
+              musicToggle.textContent = "🔇 Music Off";
             });
+        } else {
+          isPlaying = true;
+          musicToggle.textContent = "🔊 Music On";
         }
       }
 
-      function onFirstUserGesture() {
-        unlockAndPlayMusic();
-      }
-
-      function removeUnlockListeners() {
-        document.removeEventListener("touchstart", onFirstUserGesture, true);
-        document.removeEventListener("pointerdown", onFirstUserGesture, true);
-        document.removeEventListener("click", onFirstUserGesture, true);
-      }
-
-      // Attach one-time capture-phase listeners in case mobile autoplay policy requires a tap
-      document.addEventListener("touchstart", onFirstUserGesture, { capture: true, passive: true });
-      document.addEventListener("pointerdown", onFirstUserGesture, { capture: true, passive: true });
-      document.addEventListener("click", onFirstUserGesture, { capture: true });
-
-      // Attempt immediate playback as soon as the page opens
-      unlockAndPlayMusic();
-      window.addEventListener("load", unlockAndPlayMusic);
+      // Open Splash Screen -> Start song.mp3 immediately & reveal Card 1
+      openSplashBtn.addEventListener("click", function () {
+        startMusicSync();
+        launchConfetti(70);
+        stage0.classList.remove("active");
+        stage1.classList.add("active");
+      });
 
       musicToggle.addEventListener("click", function (e) {
         e.stopPropagation();
         if (isPlaying) {
           bgMusic.pause();
           isPlaying = false;
-          userMuted = true;
           musicToggle.textContent = "🔇 Music Off";
         } else {
-          userMuted = false;
-          bgMusic.volume = 0.7;
+          bgMusic.volume = 1.0;
           bgMusic.play()
             .then(function () {
               isPlaying = true;
               musicToggle.textContent = "🔊 Music On";
-              removeUnlockListeners();
             })
             .catch(function () {
               isPlaying = false;
-              musicToggle.textContent = "🔇 Tap for Music";
+              musicToggle.textContent = "🔇 Music Off";
             });
         }
       });
@@ -756,9 +842,6 @@
       function advanceStack(direction) {
         // Card 3 (index 2) is the scratch-off ticket; do not dismiss it on tap
         if (currentCardIdx >= cards.length - 1) return;
-
-        // Ensure song.mp3 starts if not already playing
-        unlockAndPlayMusic();
 
         const activeCard = cards[currentCardIdx];
         if (!activeCard) return;
